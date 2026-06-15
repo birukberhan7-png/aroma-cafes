@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<style>
+  /* ==========================================================================
+   1. Reset & Core Styles
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --primary: #4a2c11;       /* Deep Coffee Brown */
+  --secondary: #d4a373;     /* Warm Latte Accent */
+  --light-bg: #fefae0;      /* Cream/Off-white */
+  --dark-bg: #281505;       /* Dark Espresso Roasted Brown */
+  --text-dark: #333333;     /* Soft Black */
+  --text-light: #ffffff;    /* Pure White */
+  --transition: all 0.3s ease;
+}
+
+body {
+  background-color: var(--light-bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. Navigation Bar
+   ========================================================================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 10%;
+  background-color: rgba(74, 44, 17, 0.95); /* Semi-transparent coffee */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  backdrop-filter: blur(5px);
+}
+
+.navbar .logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--secondary);
+}
+
+.navbar .links a {
+  color: var(--text-light);
+  text-decoration: none;
+  margin-left: 2rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.navbar .links a:hover {
+  color: var(--secondary);
+}
+
+/* ==========================================================================
+   3. Hero Section
+   ========================================================================== */
+.hero {
+  /* Using a fallback gradient. Replace the placeholder URL with a real coffee image if desired */
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+              url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1600') no-repeat center center/cover;
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--text-light);
+  padding: 0 1rem;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.hero-content button {
+  background-color: var(--secondary);
+  color: var(--dark-bg);
+  border: none;
+  padding: 0.8rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.hero-content button:hover {
+  background-color: var(--text-light);
+  color: var(--primary);
+  transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   4. Global Section Styles & Grid
+   ========================================================================== */
+.section {
+  padding: 5rem 10%;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 3rem;
+  position: relative;
+  display: inline-block;
+}
+
+/* Elegant underline for section titles */
+.section h2::after {
+  content: '';
+  width: 50%;
+  height: 3px;
+  background-color: var(--secondary);
+  position: absolute;
+  bottom: -10px;
+  left: 25%;
+  border-radius: 2px;
+}
+
+.section.dark {
+  background-color: var(--dark-bg);
+  color: var(--text-light);
+}
+
+.section.dark h2 {
+  color: var(--secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+/* ==========================================================================
+   5. Menu Cards
+   ========================================================================== */
+.card {
+  background-color: var(--text-light);
+  padding: 2.5rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: var(--transition);
+  border: 1px solid rgba(74, 44, 17, 0.1);
+}
+
+.card h3 {
+  font-size: 1.4rem;
+  color: var(--primary);
+  margin-bottom: 0.8rem;
+}
+
+.card p {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--secondary);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(74, 44, 17, 0.15);
+}
+
+/* ==========================================================================
+   6. Gallery
+   ========================================================================== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.photo {
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  height: 250px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-light);
+  transition: var(--transition);
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+.photo:hover {
+  transform: scale(1.03);
+  opacity: 1;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* ==========================================================================
+   7. Statistics Banner
+   ========================================================================== */
+.stats {
+  background-color: var(--primary);
+  color: var(--text-light);
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 3.5rem 10%;
+  text-align: center;
+  gap: 2rem;
+}
+
+.stats h3 {
+  font-size: 2.5rem;
+  color: var(--secondary);
+  margin-bottom: 0.3rem;
+}
+
+.stats p {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   8. Contact Section & Footer
+   ========================================================================== */
+#contact p {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+footer {
+  background-color: var(--dark-bg);
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  padding: 2rem 1rem;
+  border-top: 1px solid rgba(212, 163, 115, 0.2);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   9. Responsive Design (Mobile / Tablets)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  
+  .navbar .links a {
+    margin: 0 0.8rem;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .section {
+    padding: 4rem 5%;
+  }
+}
+</style>>
+<nav class="navbar">
+  <div class="logo">☕ Aroma Café</div>
+  <div class="links">
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Experience Ethiopian Coffee</h1>
+    <p>Fresh coffee, desserts, sandwiches and juices.</p>
+    <button>Order Now</button>
+  </div>
+</section>
+
+<section id="menu" class="section">
+  <h2>Popular Menu</h2>
+  <div class="grid">
+    <div class="card"><h3>☕ Coffee</h3><p>50 ETB</p></div>
+    <div class="card"><h3>🍰 Cake</h3><p>120 ETB</p></div>
+    <div class="card"><h3>🥪 Sandwich</h3><p>180 ETB</p></div>
+    <div class="card"><h3>🥤 Juice</h3><p>100 ETB</p></div>
+  </div>
+</section>
+
+<section id="gallery" class="section dark">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <div class="photo">Coffee</div>
+    <div class="photo">Dessert</div>
+    <div class="photo">Cafe</div>
+  </div>
+</section>
+
+<section class="stats">
+  <div><h3>1000+</h3><p>Customers</p></div>
+  <div><h3>20+</h3><p>Menu Items</p></div>
+  <div><h3>5★</h3><p>Rating</p></div>
+</section>
+
+<section id="contact" class="section">
+  <h2>Visit Us</h2>
+  <p>Addis Ababa, Ethiopia</p>
+  <p>+251 9XX XXX XXX</p>
+</section>
+
+<footer>
+  <p>© 2026 Aroma Café</p>
+</footer>
